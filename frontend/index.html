@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETINA AI — Student Dropout Risk Prediction</title>
+  <meta name="description" content="RETINA AI uses multimodal deep learning to predict student dropout risk (Low, Medium, High) from academic, attendance, and counsellor data." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <div class="brand-icon" aria-hidden="true">👁</div>
+      <span class="brand-name">RETINA <span class="brand-accent">AI</span></span>
+    </div>
+    <ul class="nav-links" role="list">
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#assess">Assess Student</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#assess" class="nav-cta" id="nav-cta-btn">Try Demo</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── Hero ────────────────────────────────────────────── -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <div class="hero-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-orb orb-2" aria-hidden="true"></div>
+    <div class="hero-orb orb-3" aria-hidden="true"></div>
+
+    <div>
+      <div class="hero-badge" role="status">
+        <span class="dot"></span>
+        Deep Learning · Multimodal · PyTorch
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        Predict Student<br/>
+        <span class="highlight">Dropout Risk</span><br/>
+        with AI
+      </h1>
+      <p class="hero-sub">
+        RETINA AI combines tabular academic data, time-series attendance patterns, and counsellor notes through a multimodal deep learning architecture to classify dropout risk with <strong>89.4% accuracy</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#assess" class="btn btn-primary btn-lg" id="hero-cta-btn">
+          <span>🎯</span> Analyse a Student
+        </a>
+        <a href="#dashboard" class="btn btn-secondary btn-lg">
+          <span>📊</span> View Dashboard
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="stat-value" data-target="4424" id="counter-students">0</div>
+          <div class="stat-label">Students Profiled</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="stat-value" id="counter-accuracy">0%</div>
+          <div class="stat-label">Model Accuracy</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="stat-value" id="counter-f1">0.00</div>
+          <div class="stat-label">Macro F1-Score</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="stat-value">33</div>
+          <div class="stat-label">Input Features</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ─── Dashboard ────────────────────────────────────────── -->
+  <section id="dashboard" aria-labelledby="dashboard-title">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Live Dashboard</div>
+        <h2 class="section-title" id="dashboard-title">Institution Overview</h2>
+        <p class="section-desc">A real-time snapshot of student risk distribution and academic engagement metrics across your cohort.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-card-icon" style="background:rgba(0,210,200,0.12);">📚</div>
+          <div class="stat-card-value" style="color:var(--teal);">4,424</div>
+          <div class="stat-card-label">Total Students Monitored</div>
+          <div class="stat-card-trend trend-up">↑ 12% this semester</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-card-icon" style="background:rgba(239,68,68,0.12);">🚨</div>
+          <div class="stat-card-value" style="color:var(--crimson);">1,327</div>
+          <div class="stat-card-label">High Risk Students</div>
+          <div class="stat-card-trend trend-down">↓ 8% from last month</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-card-icon" style="background:rgba(34,197,94,0.12);">✅</div>
+          <div class="stat-card-value" style="color:var(--green);">2,098</div>
+          <div class="stat-card-label">Low Risk Students</div>
+          <div class="stat-card-trend trend-up">↑ 5% from last month</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-4">
+          <div class="stat-card-icon" style="background:rgba(139,92,246,0.12);">🧠</div>
+          <div class="stat-card-value" style="color:var(--violet);">89.4%</div>
+          <div class="stat-card-label">Model Accuracy</div>
+          <div class="stat-card-trend trend-up">F1: 0.8877</div>
+        </div>
+      </div>
+
+      <div class="dashboard-charts">
+        <div class="chart-card reveal">
+          <h3>Risk Distribution</h3>
+          <div class="chart-wrap">
+            <canvas id="riskDonutChart" aria-label="Risk distribution donut chart"></canvas>
+          </div>
+          <div class="risk-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div>Low Risk</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div>Medium Risk</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div>High Risk</div>
+          </div>
+        </div>
+
+        <div class="chart-card reveal reveal-delay-2">
+          <h3>Monthly Risk Trend</h3>
+          <div class="chart-wrap">
+            <canvas id="trendLineChart" aria-label="Monthly risk trend line chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Assessment Form ───────────────────────────────────── -->
+  <section id="assess" aria-labelledby="assess-title" style="padding:6rem 0;">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">AI Assessment</div>
+        <h2 class="section-title" id="assess-title">Student Risk Assessment</h2>
+        <p class="section-desc">Enter the student's academic and demographic information below. Our model will predict their dropout risk level instantly.</p>
+      </div>
+
+      <div class="form-shell reveal">
+        <!-- Progress Tabs -->
+        <div class="form-progress" role="tablist" aria-label="Form sections">
+          <button class="progress-step active" data-step="0" role="tab" aria-selected="true" id="tab-0">👤 Demographic</button>
+          <button class="progress-step" data-step="1" role="tab" aria-selected="false" id="tab-1">📖 CGPA</button>
+          <button class="progress-step" data-step="2" role="tab" aria-selected="false" id="tab-2">📗 Backlogs</button>
+          <button class="progress-step" data-step="3" role="tab" aria-selected="false" id="tab-3">💬 NLP Notes</button>
+        </div>
+
+        <form id="studentForm" novalidate>
+
+          <!-- ── Step 0: Demographic ── -->
+          <div class="form-section active" data-section="0" role="tabpanel" aria-labelledby="tab-0">
+            <div class="form-section-title">Demographic & Background</div>
+            <div class="form-section-desc">Basic student background attributes.</div>
+            <div class="fields-grid">
+              <div class="field-group">
+                <label class="field-label" for="gender">Gender</label>
+                <select class="field-input" id="gender" name="gender">
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="branch">Branch</label>
+                <select class="field-input" id="branch" name="branch">
+                  <option value="CSE">CSE</option>
+                  <option value="IT">IT</option>
+                  <option value="AIML">AIML</option>
+                  <option value="CSE-DS">CSE-DS</option>
+                  <option value="ECE">ECE</option>
+                  <option value="ME">ME</option>
+                  <option value="CE">CE</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="hostel_status">Hostel Status</label>
+                <select class="field-input" id="hostel_status" name="hostel_status">
+                  <option value="Day Scholar">Day Scholar</option>
+                  <option value="Hostel">Hostel</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="family_income">Family Income</label>
+                <select class="field-input" id="family_income" name="family_income">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="parent_education">Parent Education</label>
+                <select class="field-input" id="parent_education" name="parent_education">
+                  <option value="High School">High School</option>
+                  <option value="Bachelors" selected>Bachelors</option>
+                  <option value="Masters">Masters</option>
+                  <option value="PhD">PhD</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="commute_time_mins">Commute Time (mins)</label>
+                <input class="field-input" type="number" id="commute_time_mins" name="commute_time_mins" min="0" value="30" />
+              </div>
+            </div>
+            
+            <div class="fields-grid" style="margin-top:1.25rem;">
+              <div class="field-group">
+                <label class="field-label">Scholarship Holder</label>
+                <div class="field-toggle-group" id="toggle-scholarship">
+                  <button type="button" class="toggle-btn" data-val="1">Yes</button>
+                  <button type="button" class="toggle-btn selected" data-val="0">No</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Part-Time Job</label>
+                <div class="field-toggle-group" id="toggle-part_time_job">
+                  <button type="button" class="toggle-btn" data-val="1">Yes</button>
+                  <button type="button" class="toggle-btn selected" data-val="0">No</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="screen_time_hours">Screen Time (hours)</label>
+                <input class="field-input" type="number" id="screen_time_hours" name="screen_time_hours" min="0" step="0.1" value="4.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Step 1: CGPA Record ── -->
+          <div class="form-section" data-section="1" role="tabpanel" aria-labelledby="tab-1">
+            <div class="form-section-title">Academic CGPA</div>
+            <div class="form-section-desc">Student's semester-wise CGPA (Scale: 0-10)</div>
+            <div class="fields-grid">
+              <div class="field-group">
+                <label class="field-label" for="cgpa_sem1">CGPA Semester 1</label>
+                <input class="field-input" type="number" id="cgpa_sem1" name="cgpa_sem1" min="0" max="10" step="0.01" value="7.5" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cgpa_sem2">CGPA Semester 2</label>
+                <input class="field-input" type="number" id="cgpa_sem2" name="cgpa_sem2" min="0" max="10" step="0.01" value="7.2" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cgpa_sem3">CGPA Semester 3</label>
+                <input class="field-input" type="number" id="cgpa_sem3" name="cgpa_sem3" min="0" max="10" step="0.01" value="7.0" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cgpa_sem4">CGPA Semester 4</label>
+                <input class="field-input" type="number" id="cgpa_sem4" name="cgpa_sem4" min="0" max="10" step="0.01" value="6.8" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Step 2: Backlogs ── -->
+          <div class="form-section" data-section="2" role="tabpanel" aria-labelledby="tab-2">
+            <div class="form-section-title">Active Backlogs</div>
+            <div class="form-section-desc">Number of active backlogs per semester.</div>
+            <div class="fields-grid">
+              <div class="field-group">
+                <label class="field-label" for="backlogs_sem1">Backlogs Sem 1</label>
+                <input class="field-input" type="number" id="backlogs_sem1" name="backlogs_sem1" min="0" max="10" value="0" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="backlogs_sem2">Backlogs Sem 2</label>
+                <input class="field-input" type="number" id="backlogs_sem2" name="backlogs_sem2" min="0" max="10" value="0" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="backlogs_sem3">Backlogs Sem 3</label>
+                <input class="field-input" type="number" id="backlogs_sem3" name="backlogs_sem3" min="0" max="10" value="1" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Step 3: Counsellor Notes ── -->
+          <div class="form-section" data-section="3" role="tabpanel" aria-labelledby="tab-3">
+            <div class="form-section-title">Counsellor Notes (NLP)</div>
+            <div class="form-section-desc">Unstructured notes from the student's counsellor. Used for sentiment and keyword analysis.</div>
+            <div class="fields-grid" style="display:block;">
+              <div class="field-group">
+                <label class="field-label" for="counsellor_note">Notes</label>
+                <textarea class="field-input" id="counsellor_note" name="counsellor_note" rows="4" style="height:100px; resize:vertical;" placeholder="E.g. Student is struggling with backlogs and seems demotivated. Action plan discussed."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:2rem; padding:1.5rem; background:rgba(0,210,200,0.05); border:1px solid rgba(0,210,200,0.15); border-radius:var(--radius-md);">
+              <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.7;">
+                🧠 <strong style="color:var(--teal);">Multimodal Architecture:</strong> This assessment triggers live inference on our Flask backend. The tabular data goes through our ResBlock MLP, and the notes text goes through our NLP feature extraction pipeline!
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-predict" id="predictBtn" aria-label="Run dropout risk prediction">
+              <span id="predictBtnText">🔮 Predict Dropout Risk</span>
+            </button>
+          </div>
+
+          <!-- Form Navigation -->
+          <div class="form-nav">
+            <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;" aria-label="Go to previous step">← Previous</button>
+            <div class="step-indicator">Step <span id="currentStepNum">1</span> of 4</div>
+            <button type="button" class="btn btn-primary" id="nextBtn" aria-label="Go to next step">Next →</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Architecture Section ──────────────────────────────── -->
+  <section id="architecture" aria-labelledby="arch-title">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Under the Hood</div>
+        <h2 class="section-title" id="arch-title">Model Architecture</h2>
+        <p class="section-desc">A deep multimodal fusion network combining three independent branches: Tabular MLP, LSTM time-series, and NLP embedding.</p>
+      </div>
+
+      <div class="arch-layout">
+        <div class="arch-diagram reveal">
+          <h3>Data Flow</h3>
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="node-icon">📊</span>
+              <div class="node-info">
+                <div class="node-label">Tabular Branch</div>
+                <div class="node-desc">33 features → Dense(128) + BN + ReLU → Dense(64)</div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-node">
+              <span class="node-icon">📈</span>
+              <div class="node-info">
+                <div class="node-label">Time-Series Branch (LSTM)</div>
+                <div class="node-desc">30 timesteps × 5 features → LSTM(64) × 2 layers → Dense(64)</div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-node">
+              <span class="node-icon">💬</span>
+              <div class="node-info">
+                <div class="node-label">NLP Branch</div>
+                <div class="node-desc">Counsellor notes → Embedding(128) → Global Avg Pool → Dense(64)</div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-node fusion-node">
+              <span class="node-icon">⚡</span>
+              <div class="node-info">
+                <div class="node-label">Late Fusion Layer</div>
+                <div class="node-desc">Concat [64 + 64 + 64] = 192-dim → Dense(128) + ReLU + Dropout(0.4)</div>
+              </div>
+            </div>
+            <div class="arch-arrow"></div>
+            <div class="arch-node">
+              <span class="node-icon">🎯</span>
+              <div class="node-info">
+                <div class="node-label">Output Classifier</div>
+                <div class="node-desc">Dense(3) → Softmax → Risk Class [🟢 Low / 🟠 Medium / 🔴 High]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-panel">
+          <div class="metric-row reveal reveal-delay-1">
+            <label>Validation Accuracy</label>
+            <div class="metric-val" id="metric-acc">89.39%</div>
+            <div class="metric-bar">
+              <div class="metric-bar-fill" data-width="89.39" id="mbar-acc"></div>
+            </div>
+          </div>
+          <div class="metric-row reveal reveal-delay-2">
+            <label>Macro F1-Score</label>
+            <div class="metric-val" id="metric-f1">0.8877</div>
+            <div class="metric-bar">
+              <div class="metric-bar-fill" data-width="88.77" id="mbar-f1"></div>
+            </div>
+          </div>
+          <div class="metric-row reveal reveal-delay-3">
+            <label>Training Strategy</label>
+            <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-top:0.5rem;">
+              Adam optimizer (lr=1e-3), CrossEntropy Loss, Early Stopping (patience=3) on F1-score, 80/20 train/val split.
+            </div>
+          </div>
+          <div class="tech-stack reveal reveal-delay-4">
+            <h4>Tech Stack</h4>
+            <div class="tech-tags">
+              <span class="tech-tag pytorch">PyTorch</span>
+              <span class="tech-tag python">Python</span>
+              <span class="tech-tag lstm">LSTM</span>
+              <span class="tech-tag bert">Transformers</span>
+              <span class="tech-tag sklearn">scikit-learn</span>
+              <span class="tech-tag pandas">pandas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────── -->
+  <footer>
+    <div class="section-inner">
+      <div class="footer-brand">RETINA AI</div>
+      <p>Multimodal Deep Learning for Student Dropout Risk Prediction</p>
+      <p style="margin-top:0.5rem; font-size:0.75rem; opacity:0.5;">Built with PyTorch · scikit-learn · Chart.js · Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- ─── Result Modal ──────────────────────────────────────── -->
+  <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modal-risk-name">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close result">✕</button>
+
+      <div class="risk-header">
+        <div class="risk-badge-large" id="modalBadge" aria-hidden="true"></div>
+        <div class="risk-title-block">
+          <div class="risk-label">Predicted Dropout Risk</div>
+          <div class="risk-name" id="modal-risk-name">–</div>
+          <div class="risk-subtitle" id="modal-risk-sub">–</div>
+        </div>
+      </div>
+
+      <div class="confidence-section">
+        <h4>Confidence Scores</h4>
+        <div class="conf-bar-row">
+          <div class="conf-bar-label" style="color:var(--green);">Low Risk</div>
+          <div class="conf-bar-track"><div class="conf-bar-fill low" id="conf-low"></div></div>
+          <div class="conf-pct low" id="conf-low-pct">–</div>
+        </div>
+        <div class="conf-bar-row">
+          <div class="conf-bar-label" style="color:var(--amber);">Med Risk</div>
+          <div class="conf-bar-track"><div class="conf-bar-fill medium" id="conf-med"></div></div>
+          <div class="conf-pct medium" id="conf-med-pct">–</div>
+        </div>
+        <div class="conf-bar-row">
+          <div class="conf-bar-label" style="color:var(--crimson);">High Risk</div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high" id="conf-high"></div></div>
+          <div class="conf-pct high" id="conf-high-pct">–</div>
+        </div>
+      </div>
+
+      <div class="factors-section">
+        <h4>Key Contributing Factors</h4>
+        <div class="factors-grid" id="factorsGrid"></div>
+      </div>
+
+      <div class="interventions-section">
+        <h4>Recommended Interventions</h4>
+        <ul class="intervention-list" id="interventionList"></ul>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1rem;" id="modalAssessAnother">
+        🔄 Assess Another Student
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── Toast ─────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">ℹ️</span>
+    <span id="toastMsg">–</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

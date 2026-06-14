@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Data
+data/raw/
+data/processed/
+*.csv
+*.zip
+
+# Ignore specific large files but keep models
+models/checkpoints/
+*.pth
+!models/best_model.pth
+
+# Notebooks
+.ipynb_checkpoints
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
