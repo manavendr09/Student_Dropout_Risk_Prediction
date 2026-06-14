@@ -174,6 +174,8 @@ def predict():
         traceback.print_exc()
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
+# Initialize resources for Gunicorn
+load_resources()
+
 if __name__ == '__main__':
-    load_resources()
     app.run(host='0.0.0.0', port=7890, debug=True)
